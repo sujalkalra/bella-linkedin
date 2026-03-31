@@ -9,15 +9,13 @@ function App() {
   const [isFormatting, setIsFormatting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const API_KEY = "AIzaSyCRWQaukL-aOCe2_CK0AiW2bUTU4tXK4i4";
-
   const handleFormat = async () => {
     if (!inputText.trim()) return;
 
     setIsFormatting(true);
     setErrorMsg('');
     try {
-      const formatted = await formatLinkedInPost(inputText, API_KEY);
+      const formatted = await formatLinkedInPost(inputText);
       setOutputText(formatted);
     } catch (err) {
       setErrorMsg(err.message);

@@ -1,8 +1,9 @@
 import { parseCustomTags } from '../utils/unicodeSlicer';
 
-export async function formatLinkedInPost(text, apiKey) {
+export async function formatLinkedInPost(text) {
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   if (!apiKey) {
-    throw new Error("Please configure your Gemini API Key in the settings first.");
+    throw new Error("Gemini API key is missing. Please add it to the Vercel variables or .env file.");
   }
   
   const prompt = `You are a world-class expert LinkedIn ghostwriter and content formatter.
